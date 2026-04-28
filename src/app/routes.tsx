@@ -8,6 +8,7 @@ import { TaskBoard } from "./pages/TaskBoard";
 import { Collaboration } from "./pages/Collaboration";
 import { Submissions } from "./pages/Submissions";
 import { Profile } from "./pages/Profile";
+import { GroupProjects } from "./pages/GroupProjects";
 import { NotFound } from "./pages/NotFound";
 
 export const router = createBrowserRouter([
@@ -20,6 +21,7 @@ export const router = createBrowserRouter([
       { path: "student-dashboard", Component: StudentDashboard },
       { path: "projects", Component: ProjectManagement },
       { path: "projects/:projectId", Component: ProjectManagement },
+      { path: "group-projects", Component: GroupProjects },
       { path: "tasks", Component: TaskBoard },
       { path: "collaboration", Component: Collaboration },
       { path: "submissions", Component: Submissions },

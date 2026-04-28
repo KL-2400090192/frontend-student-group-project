@@ -387,7 +387,7 @@ export function Submissions() {
                           rows={3}
                         />
                       </div>
-                      <Button className="w-full">Submit Revision</Button>
+                      <Button className="w-full" onClick={() => alert('Revision submitted (mock)')}>Submit Revision</Button>
                     </div>
                   </DialogContent>
                 </Dialog>
@@ -429,7 +429,7 @@ export function Submissions() {
                       rows={3}
                     />
                   </div>
-                  <Button className="w-full">
+                  <Button className="w-full" onClick={() => alert('Project submitted (mock)')}>
                     <Upload className="w-4 h-4 mr-2" />
                     Submit Project
                   </Button>

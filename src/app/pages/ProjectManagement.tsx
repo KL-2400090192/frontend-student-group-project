@@ -58,6 +58,46 @@ export function ProjectManagement() {
   const { isTeacher } = useUser();
   const [currentProgress, setCurrentProgress] = useState([75]);
 
+  const handleEditProject = () => {
+    alert('Edit project feature coming soon');
+  };
+
+  const handleGroupChat = () => {
+    alert('Group chat feature coming soon');
+  };
+
+  const handleEditMilestones = () => {
+    alert('Edit milestones feature coming soon');
+  };
+
+  const handleAddTask = () => {
+    alert('Add task feature coming soon');
+  };
+
+  const handleUploadFiles = () => {
+    alert('Upload files feature coming soon');
+  };
+
+  const handleSaveProgress = () => {
+    alert('Progress saved (mock)');
+  };
+
+  const handleEditTeam = () => {
+    alert('Edit team feature coming soon');
+  };
+
+  const handleMessageMember = (memberName: string) => {
+    alert(`Messaging ${memberName} (mock)`);
+  };
+
+  const handleApprove = () => {
+    alert('Project approved (mock)');
+  };
+
+  const handleRequestChanges = () => {
+    alert('Changes requested (mock)');
+  };
+
   const getStatusIcon = (status: string) => {
     switch (status) {
       case 'completed':
@@ -89,12 +129,12 @@ export function ProjectManagement() {
           <p className="text-gray-600">{projectData.description}</p>
         </div>
         {isTeacher ? (
-          <Button>
+          <Button onClick={handleEditProject}>
             <Edit className="w-4 h-4 mr-2" />
             Edit Project
           </Button>
         ) : (
-          <Button>
+          <Button onClick={handleGroupChat}>
             <MessageSquare className="w-4 h-4 mr-2" />
             Group Chat
           </Button>
@@ -179,7 +219,7 @@ export function ProjectManagement() {
                       <CardDescription>Track major project phases and deliverables</CardDescription>
                     </div>
                     {isTeacher && (
-                      <Button variant="outline" size="sm">
+                      <Button variant="outline" size="sm" onClick={handleEditMilestones}>
                         <Edit className="w-4 h-4 mr-2" />
                         Edit
                       </Button>
@@ -224,7 +264,7 @@ export function ProjectManagement() {
                       <CardDescription>Individual tasks for the current milestone</CardDescription>
                     </div>
                     {!isTeacher && (
-                      <Button variant="outline" size="sm">
+                      <Button variant="outline" size="sm" onClick={handleAddTask}>
                         Add Task
                       </Button>
                     )}
@@ -288,11 +328,11 @@ export function ProjectManagement() {
                           <p className="text-sm text-gray-600">Click to browse or drag and drop files here</p>
                           <p className="text-xs text-gray-500 mt-2">PDF, DOC, ZIP, up to 50MB</p>
                         </div>
-                        <Button className="w-full">Upload Files</Button>
+                        <Button className="w-full" onClick={handleUploadFiles}>Upload Files</Button>
                       </div>
                     </DialogContent>
                   </Dialog>
-                  <Button variant="outline" className="flex-1">Save Progress</Button>
+                  <Button variant="outline" className="flex-1" onClick={handleSaveProgress}>Save Progress</Button>
                 </div>
               </CardContent>
             </Card>
@@ -306,7 +346,7 @@ export function ProjectManagement() {
               <div className="flex items-center justify-between">
                 <CardTitle>Team Members</CardTitle>
                 {isTeacher && (
-                  <Button variant="outline" size="sm">
+                  <Button variant="outline" size="sm" onClick={handleEditTeam}>
                     <Edit className="w-4 h-4" />
                   </Button>
                 )}
@@ -325,7 +365,7 @@ export function ProjectManagement() {
                       <h4 className="text-sm font-medium truncate">{member.name}</h4>
                       <p className="text-xs text-gray-600">{member.role}</p>
                     </div>
-                    <Button variant="ghost" size="sm">
+                    <Button variant="ghost" size="sm" onClick={() => handleMessageMember(member.name)}>
                       <MessageSquare className="w-4 h-4" />
                     </Button>
                   </div>
@@ -351,8 +391,8 @@ export function ProjectManagement() {
                   <Textarea id="feedback" placeholder="Provide feedback to the team..." rows={4} />
                 </div>
                 <div className="flex gap-2">
-                  <Button className="flex-1 bg-green-600 hover:bg-green-700">Approve</Button>
-                  <Button variant="outline" className="flex-1">Request Changes</Button>
+                  <Button className="flex-1 bg-green-600 hover:bg-green-700" onClick={handleApprove}>Approve</Button>
+                  <Button variant="outline" className="flex-1" onClick={handleRequestChanges}>Request Changes</Button>
                 </div>
               </CardContent>
             </Card>

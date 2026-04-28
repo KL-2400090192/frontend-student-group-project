@@ -1,4 +1,4 @@
-import { Bell, Search, Settings } from 'lucide-react';
+import { Bell, Search, Settings, LogOut } from 'lucide-react';
 import { useUser } from '../context/UserContext';
 import { Avatar, AvatarFallback, AvatarImage } from './ui/avatar';
 import { Button } from './ui/button';
@@ -77,6 +77,17 @@ export function Navbar() {
           {/* Settings */}
           <Button variant="ghost" size="icon" onClick={() => navigate('/profile')}>
             <Settings className="w-5 h-5" />
+          </Button>
+
+          {/* Logout Button */}
+          <Button 
+            variant="outline" 
+            size="sm" 
+            onClick={handleLogout}
+            className="ml-2 gap-2"
+          >
+            <LogOut className="w-4 h-4" />
+            Logout
           </Button>
 
           {/* Profile */}

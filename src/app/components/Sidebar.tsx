@@ -28,6 +28,11 @@ export function Sidebar() {
       path: '/projects',
     },
     {
+      label: 'Group Projects',
+      icon: FolderKanban,
+      path: '/group-projects',
+    },
+    {
       label: 'Tasks',
       icon: ListChecks,
       path: '/tasks',
